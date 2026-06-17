@@ -33,6 +33,10 @@ local build is just for confirming things compile before you push.
 
 ## Deploy
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?project-name=eve-pr-triage-agent-template&repository-name=eve-pr-triage-agent-template&repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Feve-pr-triage-agent-template%2Ftree%2Fmain)
+
+This button does the **initial deploy** only (the one-click equivalent of `vercel link` + `vercel deploy` in step 1); the steps below are still required: disable Deployment Protection, create the GitHub App, set the env vars, and install the App.
+
 The steps below are the verified happy path. There's a deliberate ordering
 wrinkle: the GitHub App's webhook URL needs the deployment URL, but the
 deployment doesn't need the App's credentials to exist first. So **deploy first,
@@ -48,6 +52,9 @@ then create the App, then set the credentials and redeploy.**
   instead, set e.g. `ANTHROPIC_API_KEY`.)
 
 ### 1. Deploy to get a public URL
+
+Use the **Deploy with Vercel** button at the top of this section, or do it
+manually:
 
 ```bash
 vercel link        # link this directory to a Vercel project
