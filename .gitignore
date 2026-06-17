@@ -1,0 +1,21 @@
+node_modules
+.env*
+!.env.example
+.eve
+.vercel
+.workflow-data
+.next
+.output
+.nitro
+dist
+.DS_Store
+*.tsbuildinfo
+
+# Secrets — never commit a GitHub App private key.
+*.pem
+
+# Local tooling settings, not part of the template.
+.claude/
+
+# Internal build/decision notes — kept locally, not published in the template.
+BUILD-NOTES.md

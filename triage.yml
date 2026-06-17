@@ -1,0 +1,76 @@
+# triage.yml — the triage ruleset. This is the one file you customize.
+#
+# ┌───────────────────────────────────────────────────────────────────────────┐
+# │ IMPORTANT: this file is baked in at BUILD time, not read live. Editing it   │
+# │ has NO effect on a running deployment until you rebuild and redeploy        │
+# │ (`eve build` → `vercel deploy`). If you change a rule and see no change in  │
+# │ the agent's behavior, that's why — it isn't broken, it just needs a redeploy.│
+# └───────────────────────────────────────────────────────────────────────────┘
+#
+# On every opened pull request the agent reads the diff and uses this file to:
+#   - pick labels from `labels` (the apply_labels tool applies a label only if it
+#     ALSO exists in your repo, so any name your repo doesn't have is skipped),
+#   - assess `risk` using the signals below,
+#   - suggest reviewers from `reviewers` by matching changed file paths.
+#
+# The labels below are GitHub's built-in defaults, which exist in every new repo —
+# so the agent applies the ones that fit on your very first PR, no setup needed.
+# Add your own repo's labels here too (e.g. "area: api", "type: refactor",
+# "size: large"); keep each `name` spelled exactly as it appears in your repo.
+
+labels:
+  # These three are GitHub's built-in defaults: they exist in every new repo, so
+  # the agent can apply the fitting one on your very first PR with no setup.
+  - name: "bug"
+    description: Fixes a defect, regression, or otherwise unintended behavior.
+  - name: "documentation"
+    description: Changes only docs, README, code comments, or other documentation.
+  - name: "enhancement"
+    description: Adds or improves a user-facing capability.
+  # These two are NOT GitHub defaults — create them in your repo for them to take
+  # effect (apply_labels only applies labels that exist there, so until you do
+  # they simply no-op; the three defaults above still label your first PR). They
+  # give common PR types an honest home so the agent isn't forced to stretch a
+  # refactor or a dependency bump into "enhancement".
+  - name: "dependencies"
+    description: Adds, removes, or upgrades dependencies; lockfile or vendored-dependency changes.
+  - name: "refactor"
+    description: Restructures code without changing its behavior or adding a capability.
+
+# GitHub ships six more default labels — duplicate, good first issue, help wanted,
+# invalid, question, wontfix — but each describes a maintainer's triage DECISION
+# rather than something visible in a PR's diff, so the agent should not apply them
+# automatically. List one above only if you want the agent to reason about it.
+
+risk:
+  levels: [low, medium, high]
+  signals:
+    high:
+      - Touches auth, sessions, payments, or other security-sensitive paths.
+      - Database migrations or schema changes.
+      - Changes to CI, deploy, or release configuration.
+      - Deletes or rewrites a large amount of code.
+    medium:
+      - Changes shared or core modules that many things import.
+      - Adds a new external dependency.
+      - Touches more than ~10 files.
+    low:
+      - Docs, tests, comments, or isolated changes with a clear, narrow scope.
+
+# Reviewer routing is entirely repo-specific — there is no sensible default,
+# because the agent can't know your repo's layout or team handles. So it ships
+# EMPTY: until you add rules below, the agent simply says "No routing rule
+# matched" (it never invents or assigns reviewers). This keeps the first comment
+# on your repo clean rather than suggesting teams that don't exist.
+#
+# To enable, uncomment and edit. `suggest` takes GitHub @handles — a user
+# (@octocat) or a team (@your-org/your-team). Match `paths` to your tree:
+#
+# reviewers:
+#   - paths: ["src/api/**", "src/server/**"]
+#     suggest: ["@your-org/backend"]
+#   - paths: ["src/ui/**", "**/*.css"]
+#     suggest: ["@your-org/frontend"]
+#   - paths: ["docs/**", "*.md"]
+#     suggest: ["@your-org/docs"]
+reviewers: []
