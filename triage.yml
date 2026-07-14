@@ -19,17 +19,15 @@
 # "size: large"); keep each `name` spelled exactly as it appears in your repo.
 
 labels:
-  # These three are GitHub's built-in defaults: they exist in every new repo, so
+  # These two are GitHub's built-in defaults: they exist in every new repo, so
   # the agent can apply the fitting one on your very first PR with no setup.
   - name: "bug"
     description: Fixes a defect, regression, or otherwise unintended behavior.
-  - name: "documentation"
-    description: Changes only docs, README, code comments, or other documentation.
   - name: "enhancement"
     description: Adds or improves a user-facing capability.
   # These two are NOT GitHub defaults — create them in your repo for them to take
   # effect (apply_labels only applies labels that exist there, so until you do
-  # they simply no-op; the three defaults above still label your first PR). They
+  # they simply no-op; the two defaults above still label your first PR). They
   # give common PR types an honest home so the agent isn't forced to stretch a
   # refactor or a dependency bump into "enhancement".
   - name: "dependencies"
