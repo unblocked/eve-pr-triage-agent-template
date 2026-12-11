@@ -1,4 +1,25 @@
-# GitHub PR Triage Agent
+<p align="center">
+  <a href="https://getunblocked.com/?utm_source=github&utm_medium=readme&utm_campaign=eve_pr_triage_agent_template">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://getunblocked.com/public/unblocked-logo-wordmark-on-dark.svg">
+      <img src="https://getunblocked.com/public/unblocked-logo-wordmark.svg" alt="Unblocked" height="48">
+    </picture>
+    <h3 align="center">GitHub PR Triage Agent</h3>
+  </a>
+</p>
+
+<p align="center">
+  GitHub PR triage agent built on eve with Unblocked Context
+</p>
+
+<p align="center">
+  <a href="https://docs.getunblocked.com/?utm_source=github&utm_medium=readme&utm_campaign=eve_pr_triage_agent_template"><strong>Docs</strong></a> ·
+  <a href="https://docs.getunblocked.com/api-reference?utm_source=github&utm_medium=readme&utm_campaign=eve_pr_triage_agent_template"><strong>API</strong></a> ·
+  <a href="https://docs.getunblocked.com/changelog?utm_source=github&utm_medium=readme&utm_campaign=eve_pr_triage_agent_template"><strong>Changelog</strong></a> ·
+  <a href="https://getunblocked.com/?utm_source=github&utm_medium=readme&utm_campaign=eve_pr_triage_agent_template"><strong>Unblocked</strong></a>
+</p>
+
+---
 
 An [eve](https://eve.dev) agent that triages pull requests. When a PR is opened it
 reads the diff, applies labels, and posts one structured triage comment (summary,
